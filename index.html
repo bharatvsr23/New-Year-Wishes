@@ -257,11 +257,8 @@ $('f').onsubmit = e => {
     $('word').classList.remove('shake'); void $('word').offsetWidth; $('word').classList.add('shake');
     return;
   }
-  localStorage.setItem('ammuPageUnlocked', 'true');
   unlockPage(true);
 };
-
-if (localStorage.getItem('ammuPageUnlocked') === 'true') unlockPage();
 
 const wishes = ['May you win at Ludo. Sometimes.'];
 let w = 0;
@@ -404,27 +401,74 @@ body::before{
   box-shadow:0 2px 10px rgba(115,87,168,.25);
 }
 #gate{
-  position:relative;background:
-    radial-gradient(circle at 50% 38%,rgba(255,255,255,.96),transparent 18rem),
-    linear-gradient(145deg,#fbf8ff,#eee6fb);
+  position:relative;isolation:isolate;overflow-x:clip;gap:20px;padding:32px 22px;
+  color:#f8f2ff;background:
+    radial-gradient(ellipse at 50% 44%,rgba(112,73,153,.38),transparent 54%),
+    linear-gradient(145deg,#17132b,#24183d 56%,#151326);
 }
-#gate::before,#gate::after{
-  content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(115,87,168,.12);border-radius:50%;
+#gate::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 24%,#fff 55%,transparent 100%),
+    radial-gradient(2px 2px at 78% 18%,#ead6ff 55%,transparent 100%),
+    radial-gradient(1px 1px at 62% 72%,#fff 55%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 30% 82%,#f6d2e7 55%,transparent 100%);
+  background-size:260px 220px;opacity:.72;animation:night-sky-drift 30s linear infinite;
 }
-#gate::before{left:-80px;top:-60px}#gate::after{right:-90px;bottom:-70px}
+#gate::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;width:min(78vw,560px);height:min(78vw,560px);
+  left:50%;top:50%;border:1px solid rgba(231,207,255,.12);border-radius:50%;
+  box-shadow:0 0 0 28px rgba(231,207,255,.025),0 0 0 58px rgba(231,207,255,.018);
+  transform:translate(-50%,-50%);animation:night-halo 34s linear infinite;
+}
+#gate>*{position:relative;z-index:1}
 #gate .heart{
-  width:150px;height:150px;display:grid;place-items:center;border-radius:50%;
-  background:linear-gradient(145deg,#fff,#ede5fa);
-  box-shadow:0 22px 60px rgba(75,52,125,.13),inset 0 0 0 1px rgba(115,87,168,.08);
-  font-size:82px;
+  width:130px;height:130px;display:grid;place-items:center;border-radius:50%;
+  color:#ffd7e8;font-size:72px;
+  background:radial-gradient(circle at 35% 25%,#57426f,#332746 72%);
+  border:1px solid rgba(242,222,255,.28);
+  box-shadow:0 0 30px rgba(208,151,226,.2),inset 0 0 24px rgba(255,255,255,.06);
+  animation:night-heart 2.6s ease-in-out infinite;
+}
+#gate h1{
+  max-width:min(620px,92vw);font-size:clamp(40px,7vw,62px);line-height:1.13;
+  color:#fff8ff;text-shadow:0 0 28px rgba(207,163,239,.32);
+  animation:gate-arrive .8s .12s both;
 }
 #gate form{
-  width:min(390px,92vw);padding:26px 24px;border:1px solid rgba(115,87,168,.10);
-  border-radius:28px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);
-  box-shadow:0 18px 50px rgba(75,52,125,.12);
+  width:min(390px,92vw);padding:26px 24px;border:1px solid rgba(235,213,255,.2);
+  border-radius:24px;background:rgba(36,27,54,.78);backdrop-filter:blur(14px);
+  box-shadow:0 22px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07);
+  animation:gate-arrive .8s .28s both;
 }
-#gate label{font-size:14px;letter-spacing:.02em}
-#word{width:min(300px,100%);height:52px;border-radius:16px;border:1px solid #dacfee;background:#fff}
+#gate label{font-size:14px;letter-spacing:.04em;color:#e5d8ef}
+#gate #word{
+  width:min(300px,100%);height:54px;border-radius:14px;border:1px solid rgba(226,205,244,.28);
+  background:rgba(255,255,255,.08);color:#fff;font-size:18px;padding:0 16px;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+#gate #word::placeholder{color:#b9a9c5}
+#gate #word:focus{outline:none;border-color:#e6b5d3;background:rgba(255,255,255,.12);box-shadow:0 0 0 4px rgba(230,181,211,.13)}
+#gate #msg{min-height:1em;color:#ffc4dc;font-size:14px}
+#gate .btn{
+  min-width:190px;border-radius:14px;color:#271a39;
+  background:linear-gradient(115deg,#f3d9a4,#f2c5d8 55%,#d6b3ef);
+  box-shadow:0 10px 28px rgba(223,180,224,.2);
+  transition:transform .22s,box-shadow .22s,filter .22s;
+}
+#gate .btn:hover{transform:translateY(-3px);filter:brightness(1.07);box-shadow:0 15px 34px rgba(223,180,224,.32)}
+@keyframes gate-arrive{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes night-heart{
+  0%,100%{transform:scale(1);box-shadow:0 0 30px rgba(208,151,226,.2),inset 0 0 24px rgba(255,255,255,.06)}
+  50%{transform:scale(1.045);box-shadow:0 0 46px rgba(226,167,220,.38),inset 0 0 24px rgba(255,255,255,.1)}
+}
+@keyframes night-sky-drift{to{background-position:0 220px,0 -220px,0 110px,0 -110px}}
+@keyframes night-halo{
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
 .btn{
   border:1px solid rgba(255,255,255,.45);border-radius:14px;padding:14px 28px;
   background:linear-gradient(135deg,#8065b4,#61458e);
