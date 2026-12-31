@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027, Ammu</title>
+<meta name="claude:search" content="A cute animated New Year wish page in a pink scrapbook style. Enter the secret word, follow a couple's 2026 journey through sticky-note photo frames, open wishes for 2027 and set off fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#4b347d;--mid:#8b6cc7;--soft:#d9ccf5;--pale:#f4efff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--pale);overflow-x:hidden}
+body{font:500 18px/1.75 Quicksand,system-ui,sans-serif;color:var(--deep);background:var(--pale);overflow-x:hidden;text-align:center}
+h1,h2,.script,.cap,.wish,.year{font-family:"Dancing Script",cursive;font-weight:700;line-height:1.3}
+[hidden]{display:none!important}
+button{font:700 17px Quicksand,sans-serif;color:var(--deep);cursor:pointer}
+.btn{background:var(--mid);color:#fff;border:0;border-radius:40px;padding:14px 34px;box-shadow:0 10px 22px #8b6cc755}
+#gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px}
+#gate h1{font-size:46px;max-width:400px}
+.ch{display:inline-block;opacity:0;animation:drop .7s forwards}
+@keyframes drop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.heart{font-size:120px;line-height:1;color:var(--mid);animation:beat 1.5s infinite;text-shadow:0 0 40px var(--soft)}
+@keyframes beat{15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.08)}60%{transform:scale(1)}}
+#gate form{display:flex;flex-direction:column;align-items:center;gap:16px}
+#word{font:700 20px Quicksand,sans-serif;color:var(--deep);text-align:center;width:250px;padding:13px;border:2px solid var(--soft);border-radius:40px;background:#fff}
+.shake{animation:shake .4s}
+@keyframes shake{25%{translate:-10px}75%{translate:10px}}
+main{max-width:520px;margin:auto;padding:0 24px;overflow-x:clip}
+header{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;z-index:1}
+header h1{font-size:42px}
+.year{display:flex;justify-content:center;font-size:110px;color:var(--mid);height:1.3em;line-height:1.3;overflow:hidden}
+.roll{display:flex;flex-direction:column;animation:roll 1.4s ease-in-out 1.2s forwards}
+.roll b{height:1.3em}
+@keyframes roll{to{transform:translateY(-1.3em)}}
+.count{display:flex;gap:10px}
+.count div{width:68px;padding:8px 0;border-radius:40px;background:#fff;box-shadow:0 8px 20px #8b6cc72e}
+.count b{display:block;font-size:24px}
+.count span{font-size:12px}
+.balloon{position:fixed;bottom:-50px;font-size:24px;color:var(--mid);opacity:.35;pointer-events:none;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-120vh) rotate(30deg)}}
+section{position:relative;padding:38px 0;z-index:1}
+.card{background:#fff;border-radius:160px 160px 26px 26px;padding:56px 20px 30px;box-shadow:0 18px 40px #8b6cc733}
+.card::before{content:"♥";display:block;color:var(--soft);font-size:42px;line-height:1;margin-bottom:12px;animation:beat 2s infinite}
+h2{font-size:36px;margin-bottom:12px}
+.date{display:inline-block;background:var(--pale);border-radius:30px;padding:2px 16px;font-size:13px;font-weight:700;margin-bottom:12px}
+.notes{display:flex;justify-content:center;gap:14px;margin-top:32px}
+.note{position:relative;width:48%;padding:10px 9px 6px;border:0;background:var(--soft);box-shadow:0 12px 22px #4b347d26;rotate:-4deg;animation:sway 4s ease-in-out infinite}
+.note:nth-child(2){rotate:4deg;animation-delay:-2s;margin-top:20px}
+.note::before{content:"";position:absolute;top:-11px;left:50%;width:58px;height:22px;margin-left:-29px;background:#8b6cc766;rotate:-4deg}
+.pic{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#fff;color:var(--mid);font-size:54px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.cap{display:block;font-size:19px;padding-top:6px}
+@keyframes sway{50%{transform:rotate(3deg) translateY(-6px)}}
+.pop{animation:pop .6s!important}
+@keyframes pop{45%{transform:scale(1.1)}}
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s,transform 1s}
+.rv.in{opacity:1;transform:none}
+.wish{margin:22px 0;min-height:130px;display:flex;align-items:center;justify-content:center;padding:20px;border-radius:24px;background:var(--pale);border:2px dashed var(--soft);font-size:26px}
+.spark{position:fixed;font-style:normal;font-size:22px;color:var(--mid);z-index:9;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.ch{opacity:1!important;transform:none!important}.roll{transform:translateY(-1.3em)}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="heart" aria-hidden="true">♥</div>
+  <h1 id="cap" aria-label="Let's go through our journey"></h1>
+  <form id="f">
+    <label for="word">Only one person knows the secret word</label>
+    <input id="word" type="password" autocomplete="off" autocapitalize="off" placeholder="secret word">
+    <button class="btn">Unwrap</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div>
+
+<main id="site" hidden>
+<header>
+  <h1>Happy New Year, Ammu</h1>
+  <div class="year" role="img" aria-label="2027">202<span class="roll"><b>6</b><b>7</b></span></div>
+  <p>2026 gave me you.<br>So this wish comes with our whole story.</p>
+  <div class="count" id="cd"></div>
+  <p class="script" style="font-size:24px">Let's go through our journey ↓</p>
+</header>
+
+<section class="rv"><div class="card">
+  <span class="date">Chapter 1 · The journey</span>
+  <h2>2714 km, and then you</h2>
+  <p>I left LPU, Punjab for Coimbatore thinking I was going to start a job at Cognizant. Turns out I was on my way to meet my favourite person.</p>
+  <div class="notes" data-n="journey|🧳|Bags packed;newjob|💼|New joinee"></div>
+</div></section>
+
+<section class="rv"><div class="card">
+  <span class="date">27 February 2026 · 7:33</span>
+  <h2>Hello, you</h2>
+  <p>Charminar hotel, Coimbatore. You joined in December, I joined in January, and February finally did its job. I still remember the time: 7:33.</p>
+  <div class="notes" data-n="met|☕|Our 7:33;her|🌸|That girl"></div>
+</div></section>
+
+<section class="rv"><div class="card">
+  <span class="date">Chapter 3 · Missing you</span>
+  <h2>Where did you go?</h2>
+  <p>Training ended and you were off to Hyderabad. Suddenly Coimbatore felt very empty, and I couldn't stop thinking about you. That's when I knew.</p>
+  <div class="notes" data-n="coimbatore|🌧️|Empty city;thinking|💭|Only you"></div>
+</div></section>
+
+<section class="rv"><div class="card">
+  <span class="date">Chapter 4 · Three days</span>
+  <h2>So I came to Hyderabad</h2>
+  <p>My training ended a month later and I was posted in Coimbatore. I asked my manager for three days, he said yes, and I reached your office. That's where "us" really began.</p>
+  <div class="notes" data-n="office|🏢|Surprise!;hyderabad|✈️|Found you"></div>
+</div></section>
+
+<section class="rv"><div class="card">
+  <span class="date">Chapter 5 · Our nights</span>
+  <h2>Moon, terrace, Calls</h2>
+  <p>Beneath the terrace moon, every night became a beautiful memory, and every conversation felt special.</p>
+  <div class="notes" data-n="terrace|🌙|Terrace & Moon;ludo|🎲|Late Nights?"></div>
+</div></section>
+
+<section class="rv"><div class="card">
+  <span class="date">Chapter 6 · Most precious</span>
+  <h2>Chilkur Balaji</h2>
+  <p>We stood in the temple together and I prayed for you. Some moments are loud. This one was quiet, and it's the one I hold closest.</p>
+  <div class="notes" data-n="temple|🛕|My prayer;blessing|🪔|Always you"></div>
+</div></section>
+
+<section class="rv"><div class="card">
+  <span class="date">Chapter 7 · First movie</span>
+  <h2>Avengers: Doomsday</h2>
+  <p>Our first movie in a theatre. Big screen, big story, and I was busy being happy that you were sitting next to me.</p>
+  <div class="notes" data-n="movie|🎬|First show;tickets|🎟️|Seat next to you"></div>
+</div></section>
+
+<section class="rv"><div class="card">
+  <span class="date">Chapter 8 · Our place</span>
+  <h2>That park nearby</h2>
+  <p>No tickets, no plans, just us. There's something special about this place that makes even the simplest moments with you unforgettable.</p>
+  <div class="notes" data-n="park|🌳|Our spot;walks|👣|One more round"></div>
+</div></section>
+
+<section class="rv"><div class="card">
+  <h2>My wishes for your 2027</h2>
+  <p>Tap the jar, one wish at a time.</p>
+  <div class="wish" id="wish">♡</div>
+  <button class="btn" id="jar">Pick a wish</button>
+</div></section>
+
+<section class="rv">
+  <h2 style="font-size:42px">Hello, 2027 ✨</h2>
+
+  <p>
+    Wishing you a year filled with happiness, good health, peace,
+    success and beautiful memories. May every day bring you
+    countless reasons to smile, and I hope I'm one of those
+    reasons behind your smile every single day in 2027. ❤️
+  </p>
+
+  <p class="script" style="font-size:30px;margin:20px 0">
+    Once Again, Happy New Year, Ammuga
+  </p>
+
+  <div class="notes" data-n="us1|🌸|Beautiful memories;us2|✨|New beginnings"></div>
+
+  <button class="btn" id="boom" style="margin:40px 0 60px">
+    Celebrate the New Year
+  </button>
+</section>
+</main>
+
+<script>
+// Save each photo in the images folder using these exact filenames.
+const PHOTOS = {
+  journey: 'images/journey-bags-packed.jpg',
+  newjob: 'images/first-day-at-work.jpg',
+  met: 'images/first-meeting-733.jpg',
+  her: 'images/ammu-first-memory.jpg',
+  coimbatore: 'images/missing-you-coimbatore.jpg',
+  thinking: 'images/thinking-of-you.jpg',
+  office: 'images/hyderabad-office-surprise.jpg',
+  hyderabad: 'images/trip-to-hyderabad.jpg',
+  terrace: 'images/terrace-night.jpg',
+  ludo: 'images/ludo-night.jpg',
+  temple: 'images/chilkur-balaji-prayer.jpg',
+  blessing: 'images/chilkur-balaji-blessing.jpg',
+  movie: 'images/first-movie-together.jpg',
+  tickets: 'images/first-movie-tickets.jpg',
+  park: 'images/our-park.jpg',
+  walks: 'images/park-walks-together.jpg',
+  us1: 'images/us-together.jpg',
+  us2: 'images/our-2027.jpg'
+};
+const $ = id => document.getElementById(id);
+
+let i = 0;
+"Let's go through our journey".split(' ').forEach(word => {
+  const w = document.createElement('span');
+  w.style.display = 'inline-block';
+  [...word].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.animationDelay = i++ * .07 + 's'; w.appendChild(s); });
+  $('cap').append(w, ' ');
+});
+
+document.querySelectorAll('.notes').forEach(box => box.dataset.n.split(';').forEach(n => {
+  const [key, icon, cap] = n.split('|');
+  const b = document.createElement('button');
+  b.className = 'note';
+  const pic = document.createElement('span');
+  pic.className = 'pic';
+  if (PHOTOS[key]) {
+    const img = document.createElement('img');
+    img.src = PHOTOS[key];
+    img.alt = cap;
+    img.addEventListener('error', () => img.remove(), {once: true});
+    pic.appendChild(img);
+  } else {
+    pic.textContent = '♡';
+  }
+  const caption = document.createElement('span');
+  caption.className = 'cap';
+  caption.textContent = cap;
+  b.append(pic, caption);
+  b.onclick = e => { pop(b); burst(e.clientX, e.clientY, 10); };
+  box.appendChild(b);
+}));
+
+function pop(el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); setTimeout(() => el.classList.remove('pop'), 600); }
+function burst(x, y, n) {
+  for (let k = 0; k < n; k++) {
+    const p = document.createElement('i');
+    p.className = 'spark';
+    p.textContent = ['♥','♡','✿'][k % 3];
+    p.style.cssText = `left:${x}px;top:${y}px`;
+    document.body.appendChild(p);
+    const a = Math.random() * 6.28, r = 40 + Math.random() * 130;
+    p.animate([{transform: 'none', opacity: 1}, {transform: `translate(${Math.cos(a)*r}px,${Math.sin(a)*r+60}px) rotate(180deg)`, opacity: 0}], {duration: 1300, easing: 'ease-out'}).onfinish = () => p.remove();
+  }
+}
+const party = () => { for (let k = 0; k < 6; k++) setTimeout(() => burst(Math.random()*innerWidth, Math.random()*innerHeight*.7, 22), k * 300); };
+
+function unlockPage(celebrate = false) {
+  $('gate').hidden = true;
+  $('site').hidden = false;
+  scrollTo(0, 0);
+  const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add('in')), {threshold: .12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  ['♥','♡','♥','♡','♥','♡','♥','♡'].forEach((t, k) => {
+    const s = document.createElement('span');
+    s.className = 'balloon'; s.textContent = t;
+    s.style.cssText = `left:${k*12+3}%;animation-duration:${10+Math.random()*8}s;animation-delay:${k*.9}s`;
+    $('site').appendChild(s);
+  });
+  if (celebrate) party();
+}
+
+$('f').onsubmit = e => {
+  e.preventDefault();
+  if ($('word').value.trim().toLowerCase() !== 'ammu') {
+    $('msg').textContent = 'Hmm, not that one. Try again';
+    $('word').classList.remove('shake'); void $('word').offsetWidth; $('word').classList.add('shake');
+    return;
+  }
+  localStorage.setItem('ammuPageUnlocked', 'true');
+  unlockPage(true);
+};
+
+if (localStorage.getItem('ammuPageUnlocked') === 'true') unlockPage();
+
+const wishes = ['May you win at Ludo. Sometimes.'];
+let w = 0;
+$('jar').onclick = () => { $('wish').textContent = wishes[w++ % wishes.length]; pop($('wish')); $('jar').textContent = 'One more wish'; };
+$('boom').onclick = party;
+
+const NY = new Date('2027-01-01T00:00:00+05:30');
+function tick() {
+  const t = NY - Date.now();
+  if (t <= 0) { $('cd').innerHTML = '<p class="script" style="font-size:28px">2027 is here!</p>'; return; }
+  const v = {days: t/864e5, hours: t/36e5%24, mins: t/6e4%60, secs: t/1e3%60};
+  $('cd').innerHTML = Object.entries(v).map(([k, n]) => `<div><b>${Math.floor(n)}</b><span>${k}</span></div>`).join('');
+}
+tick(); setInterval(tick, 1000);
+</script>
+<style>
+.card{position:relative;border-radius:26px;padding:30px 20px}
+.card::before{content:none}
+.icon{display:flex;align-items:center;justify-content:center;width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:var(--pale);border:2px dashed var(--mid);color:var(--mid);animation:bob 3s ease-in-out infinite}
+.icon svg{width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes bob{50%{translate:0 -8px}}
+.strip{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin:16px 0 0}
+.strip i{flex:1;border-top:3px dotted var(--mid)}
+/* 1 journey: road */
+.s-journey{border-left:8px solid var(--mid);border-right:8px solid var(--mid)}
+/* 2 first meeting: clock time behind */
+.s-met{border:10px double var(--soft);overflow:hidden}
+.s-met .big{font:700 68px/1.2 "Dancing Script",cursive;color:var(--mid)}
+/* 3 missing: soft drooping edge and drops */
+.s-miss{border-radius:26px 26px 120px 120px;background:linear-gradient(var(--soft),#fff 55%);padding-bottom:56px}
+.s-miss .drop{position:absolute;top:0;width:3px;height:16px;border-radius:3px;background:var(--mid);opacity:0;animation:drip 2.6s linear infinite}
+@keyframes drip{20%{opacity:.7}to{translate:0 150px;opacity:0}}
+/* 4 Hyderabad: boarding pass */
+.s-pass{border-radius:18px;border-top:44px solid var(--mid)}
+.s-pass .label{position:absolute;top:-34px;left:0;right:0;color:#fff;font-size:13px;font-weight:700;letter-spacing:2px}
+.s-pass .strip{border-bottom:3px dashed var(--soft);padding-bottom:16px;margin:0 0 18px}
+/* 5 nights: night sky */
+.s-night{background:var(--deep);color:#fff}
+.s-night h2{color:var(--soft)}
+.s-night .note{color:var(--deep)}
+.s-night .star{position:absolute;color:var(--soft);font-style:normal;animation:twinkle 2s infinite}
+@keyframes twinkle{50%{opacity:.15}}
+/* 6 temple: arch */
+.s-temple{border-radius:220px 220px 18px 18px;padding-top:50px;border:3px solid var(--mid);outline:3px solid var(--soft);outline-offset:6px}
+.s-temple .icon{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px 10px var(--soft)}}
+/* 7 movie: cinema ticket */
+.s-movie{border-radius:14px;background:radial-gradient(circle at 0 130px,var(--pale) 18px,#0000 19px),radial-gradient(circle at 100% 130px,var(--pale) 18px,#0000 19px),#fff;border-top:12px dotted var(--mid);border-bottom:12px dotted var(--mid)}
+.s-movie .admit{font-size:13px;font-weight:700;letter-spacing:4px;border-top:2px dashed var(--soft);border-bottom:2px dashed var(--soft);padding:6px;margin-bottom:18px}
+/* 8 park: rolling hill */
+.s-park{border-radius:50% 50% 26px 26px/70px 70px 26px 26px;background:linear-gradient(#fff 70%,var(--soft));padding-top:40px}
+/* 9 wishes: jar lid */
+.s-wish{border-radius:40px 40px 90px 90px;border:3px solid var(--soft);margin-top:18px}
+.s-wish::before{content:"";display:block;position:absolute;top:-22px;left:25%;width:50%;height:22px;margin:0;border-radius:12px 12px 0 0;background:var(--mid);animation:none}
+</style>
+<script>
+(() => {
+const ICONS = {
+  journey:'<rect x="12" y="7" width="24" height="28" rx="7"/><path d="M12 21h24M19 29h.1M29 29h.1M17 35l-5 7M31 35l5 7M20 13h8"/>',
+  met:'<path d="M10 20h24v9a12 12 0 0 1-24 0zM34 22h3a5 5 0 0 1 0 10h-4M8 43h30M17 6c-3 4 3 5 0 9M26 6c-3 4 3 5 0 9"/>',
+  miss:'<path d="M14 29a8 8 0 0 1 0-16 11 11 0 0 1 21-1 8.5 8.5 0 0 1 0 17zM16 35l-2 6M25 35l-2 6M34 35l-2 6"/>',
+  pass:'<path d="M5 22L43 7 33 40 22 30zM22 30l21-23M22 30l-2 11 7-7"/>',
+  night:'<path d="M31 7a18 18 0 1 0 10 27A15 15 0 0 1 31 7zM37 9v8M33 13h8"/>',
+  temple:'<path d="M24 4v6M24 10c-9 5-9 11-9 11h18s0-6-9-11zM10 21h28M13 21v21M35 21v21M7 42h34M20 42v-9a4 4 0 0 1 8 0v9"/>',
+  movie:'<path d="M9 19h30v22H9zM9 19l-2-9 29-5 2 9zM15 9l4 7M25 7l4 7M9 27h30"/>',
+  park:'<path d="M24 43V27M24 34l-6-5M24 31l6-5M14 28a9 9 0 0 1 1-16 10 10 0 0 1 18 0 9 9 0 0 1 1 16zM8 43h32"/>',
+  wish:'<path d="M9 20h30v22H9zM6 13h36v7H6zM24 13v29M24 13c-12 0-12-12-4-8zM24 13c12 0 12-12 4-8z"/>'
+};
+ICONS.wish = '<path d="M15 6h18v7H15zM16 13c-12 6-7 30-4 30h24c3 0 8-24-4-30M24 34l-6-6c-3-4 2-9 6-4 4-5 9 0 6 4z"/>';
+const keys = Object.keys(ICONS);
+const strip = (a, b) => `<div class="strip"><span>${a}</span><i></i><span>${b}</span></div>`;
+document.querySelectorAll('#site .card').forEach((card, i) => {
+  const k = keys[i];
+  card.classList.add('s-' + k);
+  card.insertAdjacentHTML('afterbegin', `<div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48">${ICONS[k]}</svg></div>`);
+  const h = card.querySelector('h2');
+  if (k === 'journey') h.nextElementSibling.insertAdjacentHTML('afterend', strip('Punjab', 'Coimbatore'));
+  if (k === 'met') h.insertAdjacentHTML('afterend', '<div class="big">7:33</div>');
+  if (k === 'pass') { card.insertAdjacentHTML('afterbegin', '<div class="label">TICKET TO YOU</div>'); card.querySelector('.icon').insertAdjacentHTML('afterend', strip('Coimbatore', 'Hyderabad')); }
+  // if (k === 'movie') h.insertAdjacentHTML('afterend', '<div class="admit">ADMIT TWO</div>');
+  if (k === 'miss') for (let d = 0; d < 6; d++) card.insertAdjacentHTML('beforeend', `<i class="drop" style="left:${8 + d * 16}%;animation-delay:${d * .45 % 2}s"></i>`);
+  if (k === 'night') [[8,6],[84,4],[14,19],[88,16],[76,12],[10,11]].forEach(([x, y], n) => card.insertAdjacentHTML('beforeend', `<i class="star" style="left:${x}%;top:${y}%;animation-delay:${n * .3}s">✦</i>`));
+});
+})();
+</script>
+<style>
+.s-night .date{color:var(--deep)}
+@media (min-width:900px){
+  main#site{max-width:1040px;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;align-items:center}
+  main#site>header,main#site>section:nth-last-of-type(-n+2){grid-column:1/-1;width:100%;max-width:520px;justify-self:center}
+}
+</style>
+<style>
+/* gentle, even corners on every card */
+#site .card{border-radius:18px}
+#site .s-temple{border-radius:56px 56px 18px 18px;padding-top:32px}
+.s-park{padding-top:30px}
+.note{max-width:210px}
+/* tablet and PC */
+@media (min-width:800px){
+  body{font-size:18px}
+  #gate h1{max-width:900px;font-size:64px}
+  main#site{max-width:1100px;padding:0 32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;align-items:stretch}
+  main#site>header,main#site>section:nth-last-of-type(-n+2){grid-column:1/-1;justify-self:center;width:100%;max-width:640px}
+  header h1{font-size:60px}
+  .year{font-size:170px}
+  .count div{width:96px}
+  .count b{font-size:34px}
+  main#site>section{display:flex;flex-direction:column;padding:16px 0}
+  main#site>section>.card{flex:1;display:flex;flex-direction:column;align-items:center}
+  .card>*{max-width:100%}
+  #boom{align-self:center}
+  .card>.strip,.card>.admit,.card>.notes,.card>.wish{align-self:stretch}
+  .card>.notes{margin-top:auto;padding-top:32px}
+}
+</style>
+<style id="premium-upgrade">
+:root{
+  --deep:#30245a;
+  --mid:#7357a8;
+  --soft:#ddd3f5;
+  --pale:#faf7ff;
+  --rose:#c99bd2;
+}
+body{
+  background:
+    radial-gradient(circle at 12% 8%, rgba(201,155,210,.18), transparent 22rem),
+    radial-gradient(circle at 88% 28%, rgba(115,87,168,.10), transparent 25rem),
+    linear-gradient(180deg,#fff 0,#faf7ff 50%,#f6f0ff 100%);
+  min-height:100vh;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}
+.scroll-progress{
+  position:fixed;top:0;left:0;height:4px;width:0;z-index:100;
+  background:linear-gradient(90deg,#b58bc5,#7357a8,#d9b8df);
+  box-shadow:0 2px 10px rgba(115,87,168,.25);
+}
+#gate{
+  position:relative;background:
+    radial-gradient(circle at 50% 38%,rgba(255,255,255,.96),transparent 18rem),
+    linear-gradient(145deg,#fbf8ff,#eee6fb);
+}
+#gate::before,#gate::after{
+  content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(115,87,168,.12);border-radius:50%;
+}
+#gate::before{left:-80px;top:-60px}#gate::after{right:-90px;bottom:-70px}
+#gate .heart{
+  width:150px;height:150px;display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(145deg,#fff,#ede5fa);
+  box-shadow:0 22px 60px rgba(75,52,125,.13),inset 0 0 0 1px rgba(115,87,168,.08);
+  font-size:82px;
+}
+#gate form{
+  width:min(390px,92vw);padding:26px 24px;border:1px solid rgba(115,87,168,.10);
+  border-radius:28px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);
+  box-shadow:0 18px 50px rgba(75,52,125,.12);
+}
+#gate label{font-size:14px;letter-spacing:.02em}
+#word{width:min(300px,100%);height:52px;border-radius:16px;border:1px solid #dacfee;background:#fff}
+.btn{
+  border:1px solid rgba(255,255,255,.45);border-radius:14px;padding:14px 28px;
+  background:linear-gradient(135deg,#8065b4,#61458e);
+  box-shadow:0 12px 28px rgba(75,52,125,.22);letter-spacing:.02em;
+  transition:transform .22s,box-shadow .22s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(75,52,125,.28)}
+header{
+  min-height:92vh;margin:auto;
+  border-bottom:1px solid rgba(115,87,168,.09);
+}
+header h1{font-size:52px;margin-bottom:-6px}
+header>p:not(.script){color:#67577f;max-width:580px}
+.year{
+  height:1.25em;font-size:124px;letter-spacing:-.06em;
+  text-shadow:0 12px 36px rgba(115,87,168,.12);
+}
+.count{gap:12px}
+.count div{
+  width:74px;border-radius:18px;border:1px solid rgba(115,87,168,.10);
+  background:rgba(255,255,255,.82);box-shadow:0 10px 26px rgba(75,52,125,.10);
+}
+.count b{font-size:26px}
+.count span{text-transform:uppercase;letter-spacing:.12em}
+#site section{padding:32px 8px}
+#site .card{
+  min-height:360px;border:1px solid rgba(115,87,168,.10);
+  border-radius:24px;padding:42px 28px 32px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 22px 65px rgba(75,52,125,.10);
+  backdrop-filter:blur(8px);
+  transition:transform .35s,box-shadow .35s;
+}
+#site .card:hover{transform:translateY(-7px);box-shadow:0 28px 72px rgba(75,52,125,.16)}
+#site .card p{color:rgb(18, 18, 18);}
+#site .card::after{
+  content:"";position:absolute;left:28px;right:28px;bottom:14px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(115,87,168,.18),transparent);
+}
+.icon{width:84px;height:84px;border-radius:50%;border:0;background:linear-gradient(145deg,#f6f1ff,#e8def7);box-shadow:inset 0 0 0 1px rgba(115,87,168,.08)}
+h2{letter-spacing:-.02em}
+.date{
+  border-radius:999px;background:#ede6f8;padding:5px 14px;
+  color:#725aa2;letter-spacing:.06em;text-transform:uppercase;
+}
+.notes{gap:16px}
+.note{
+  border:1px solid rgba(115,87,168,.12);border-radius:7px;
+  background:#fff!important;box-shadow:0 14px 28px rgba(75,52,125,.12);
+  padding:8px 8px 7px;
+}
+.pic{border-radius:3px;aspect-ratio:1.15;background:linear-gradient(135deg,#f5effe,#e9e0f7)}
+.pic:not(:has(img)){font-size:0}
+.pic:not(:has(img))::after{content:"♡";font-size:48px;color:#8065b4}
+.s-night .pic{background:rgba(255,255,255,.10)}
+.cap{font-size:17px;padding:9px 4px 4px}
+.wish{
+  border:1px solid rgba(115,87,168,.12);border-radius:18px;
+  background:linear-gradient(145deg,#fff,#f1ebfb);min-height:150px;
+  box-shadow:inset 0 0 30px rgba(115,87,168,.06);
+}
+#boom{min-width:220px}
+@media (max-width:799px){
+  main#site{padding:0 14px}
+  header h1{font-size:44px}
+  .year{font-size:104px}
+  #site section{padding:20px 0}
+  #site .card{padding:34px 20px 28px;min-height:0}
+  .count div{width:66px}
+  .notes{gap:10px}
+  .note{width:46%}
+}
+@media (min-width:800px){
+  #site section:nth-of-type(odd)>.card{transform:translateY(12px)}
+  #site section:nth-of-type(even)>.card{transform:translateY(-12px)}
+  #site section>.card:hover{transform:translateY(-7px)!important}
+}
+</style>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<script>
+addEventListener('scroll', () => {
+  const el = document.documentElement;
+  const max = el.scrollHeight - el.clientHeight;
+  document.getElementById('scrollProgress').style.width = (max ? el.scrollTop / max * 100 : 0) + '%';
+}, {passive:true});
+</script>
+</body>
+</html>
